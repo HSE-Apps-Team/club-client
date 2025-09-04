@@ -26,6 +26,8 @@ import Verify from "./views/Verify";
 
 import EmailModal from "./util/EmailModal";
 
+import DeprecationNotice from "./components/DeprecationNotice";
+
 const { Text, Link } = Typography;
 
 const notifContent = () => {
@@ -223,32 +225,35 @@ useEffect(() => {
 
   console.log(auth.user);
   return (
-    <AuthContext.Provider value={{ auth, setAuth }}>
-    <UserClubContext.Provider value={{ userClubContext, setUserClubContext }}>
-      <ClubContext.Provider value={{ clubContext, setClubContext }}>
-          <BrowserRouter>
-            <Switch>
-              <Route exact path="/" component={ClubBrowse} />
-     
-            
-            
-              <Route exact path="/settings" component={Settings} />
-              <Route exact path="/clubs/:club" component={Club} />
-              <Route
-                exact
-                path="/clubs/:club/settings"
-                component={ClubSettings}
-              />
-              <Route exact path="/team"></Route>
-              <Route exact path="/faq"></Route>
-              <Route exact path="/contact"></Route>
-              <Route exact path="/create" component={ClubCreate}></Route>
-            </Switch>
-          </BrowserRouter>
-       
-      </ClubContext.Provider>
-    </UserClubContext.Provider>
-     </AuthContext.Provider>
+    <>
+      <DeprecationNotice />
+      <AuthContext.Provider value={{ auth, setAuth }}>
+      <UserClubContext.Provider value={{ userClubContext, setUserClubContext }}>
+        <ClubContext.Provider value={{ clubContext, setClubContext }}>
+            <BrowserRouter>
+              <Switch>
+                <Route exact path="/" component={ClubBrowse} />
+      
+              
+              
+                <Route exact path="/settings" component={Settings} />
+                <Route exact path="/clubs/:club" component={Club} />
+                <Route
+                  exact
+                  path="/clubs/:club/settings"
+                  component={ClubSettings}
+                />
+                <Route exact path="/team"></Route>
+                <Route exact path="/faq"></Route>
+                <Route exact path="/contact"></Route>
+                <Route exact path="/create" component={ClubCreate}></Route>
+              </Switch>
+            </BrowserRouter>
+        
+        </ClubContext.Provider>
+      </UserClubContext.Provider>
+      </AuthContext.Provider>
+    </>
   );
 };
 
